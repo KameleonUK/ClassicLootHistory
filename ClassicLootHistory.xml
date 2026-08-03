@@ -1,0 +1,438 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
+..\..\Blizzard_SharedXML\UI.xsd">
+	<Button name="LootHistoryItemTemplate" virtual="true">
+		<Size x="177" y="36"/>
+		<HitRectInsets>
+			<AbsInset left="20" right="0" top="0" bottom="0"/>
+		</HitRectInsets>
+		<Layers>
+			<Layer level="BACKGROUND" textureSubLevel="1">
+				<!--RollWindow-ItemDivider-->
+				<Texture name="$parentDivider" file="Interface\AddOns\ClassicLootHistory\Textures\LootToast">
+					<Size x="181" y="38"/>
+					<Anchors>
+						<Anchor point="TOP">
+						<Offset>
+							<AbsDimension x="0" y="1"/>
+						</Offset>
+					</Anchor>
+					</Anchors>
+					<TexCoords left="0.00097656" right="0.17773438" top="0.74218750" bottom="0.89062500"/>
+				</Texture>
+			</Layer>
+			<Layer level="BACKGROUND" textureSubLevel="3">
+				<!--SmallItemNameBorder-Left-->
+				<Texture name="$parentNameBorderLeft" file="Interface\AddOns\ClassicLootHistory\Textures\LootToast">
+					<Size x="16" y="32"/>
+					<Anchors>
+						<Anchor point="LEFT">
+						<Offset>
+							<AbsDimension x="54" y="0"/>
+						</Offset>
+					</Anchor>
+					</Anchors>
+					<TexCoords left="0.79101563" right="0.80664063" top="0.57421875" bottom="0.69921875"/>
+				</Texture>
+				<Texture name="$parentNameBorderRight" file="Interface\AddOns\ClassicLootHistory\Textures\LootToast">
+					<Size x="16" y="32"/>
+					<Anchors>
+						<Anchor point="RIGHT">
+						<Offset>
+							<AbsDimension x="0" y="-2"/>
+						</Offset>
+					</Anchor>
+					</Anchors>
+					<TexCoords left="0.73242188" right="0.74804688" top="0.80859375" bottom="0.93359375"/>
+				</Texture>
+				<Texture name="$parentNameBorderMid" file="Interface\AddOns\ClassicLootHistory\Textures\LootToast">
+					<Size x="16" y="32"/>
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeTo="$parentNameBorderLeft" relativePoint="TOPRIGHT"/>
+						<Anchor point="BOTTOMRIGHT" relativeTo="$parentNameBorderRight" relativePoint="BOTTOMLEFT"/>
+					</Anchors>
+					<TexCoords left="0.75" right="0.764648438" top="0.80859375" bottom="0.93359375"/>
+				</Texture>
+			</Layer>
+			<Layer level="ARTWORK">
+				<!--SmallItemIcon-Border-->
+				<Texture name="$parentIconBorder" file="Interface\AddOns\ClassicLootHistory\Textures\LootToast">
+					<Size x="30" y="30"/>
+					<Anchors>
+						<Anchor point="LEFT">
+						<Offset>
+							<AbsDimension x="22" y="-2"/>
+						</Offset>
+					</Anchor>
+					</Anchors>
+					<TexCoords left="0.62792969" right="0.65722656" top="0.87500000" bottom="0.99218750"/>
+				</Texture>
+				<Texture name="$parentIcon" textureSubLevel="1">
+					<Size x="28" y="28"/>
+					<Anchors>
+						<Anchor point="CENTER" relativeTo="$parentIconBorder" relativePoint="CENTER"/>
+					</Anchors>
+				</Texture>
+				<FontString name="$parentItemName" inherits="GameFontNormalSmall" justifyH="LEFT" justifyV="MIDDLE">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeTo="$parentNameBorderLeft" relativePoint="TOPLEFT">
+						<Offset>
+							<AbsDimension x="2" y="-2"/>
+						</Offset>
+					</Anchor>
+						<Anchor point="BOTTOMRIGHT" relativeTo="$parentNameBorderRight" relativePoint="BOTTOMRIGHT">
+						<Offset>
+							<AbsDimension x="-2" y="2"/>
+						</Offset>
+					</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString name="$parentWinnerRoll" inherits="GameFontNormalSmall" justifyH="RIGHT">
+					<Size x="24" y="16"/>
+					<Anchors>
+						<Anchor point="BOTTOMRIGHT" relativeTo="$parentNameBorderRight" relativePoint="BOTTOMRIGHT">
+						<Offset>
+							<AbsDimension x="-2" y="2"/>
+						</Offset>
+					</Anchor>
+					</Anchors>
+				</FontString>
+				<Texture name="$parentWinnerRollType">
+					<Size x="16" y="16"/>
+					<Anchors>
+						<Anchor point="RIGHT" relativeTo="$parentWinnerRoll" relativePoint="LEFT">
+						<Offset>
+							<AbsDimension x="2" y="-1"/>
+						</Offset>
+					</Anchor>
+					</Anchors>
+				</Texture>
+				<FontString name="$parentWinnerName" inherits="GameFontNormalSmall" justifyH="LEFT">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeTo="$parentNameBorderLeft" relativePoint="LEFT">
+						<Offset>
+							<AbsDimension x="2" y="0"/>
+						</Offset>
+					</Anchor>
+						<Anchor point="BOTTOMRIGHT" relativeTo="$parentWinnerRollType" relativePoint="BOTTOMLEFT">
+						<Offset>
+							<AbsDimension x="-2" y="0"/>
+						</Offset>
+					</Anchor>
+					</Anchors>
+				</FontString>
+			</Layer>
+			<Layer level="BACKGROUND" textureSubLevel="2">
+				<Texture name="$parentActiveHighlight" file="Interface\AddOns\ClassicLootHistory\Textures\LootHistory-NewItemGlow" alpha="0.7">
+					<Size x="128" y="32"/>
+					<Anchors>
+						<Anchor point="BOTTOM" relativeTo="$parentNameBorderMid" relativePoint="BOTTOM">
+						<Offset>
+							<AbsDimension x="2" y="-12"/>
+						</Offset>
+					</Anchor>
+					</Anchors>
+				</Texture>
+			</Layer>
+		</Layers>
+		<Frames>
+			<Button name="$parentToggleButton">
+				<Size>
+					<AbsDimension x="14" y="14"/>
+				</Size>
+				<Anchors>
+					<Anchor point="LEFT">
+						<Offset>
+							<AbsDimension x="5" y="0"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						LootHistoryFrame_ToggleItemExpanded(LootHistoryFrame, this:GetParent().rollID);
+					</OnClick>
+				</Scripts>
+				<NormalTexture file="Interface\Buttons\UI-MinusButton-UP"/>
+				<PushedTexture file="Interface\Buttons\UI-MinusButton-Down"/>
+				<DisabledTexture file="Interface\Buttons\UI-MinusButton-Disabled"/>
+				<HighlightTexture name="$parentHighlight" file="Interface\Buttons\UI-PlusButton-Hilight" alphaMode="ADD"/>
+			</Button>
+		</Frames>
+		<Scripts>
+			<OnEnter>
+				if ( this.itemLink ) then
+					GameTooltip:SetOwner(this, "ANCHOR_LEFT");
+					GameTooltip:SetHyperlink(this.itemLink);
+					GameTooltip:Show();
+				end
+			</OnEnter>
+			<OnLeave>
+				GameTooltip:Hide();
+			</OnLeave>
+			<OnClick>
+				if ( this.itemLink and IsShiftKeyDown() ) then
+					LootHistoryItemFrame_OnShiftClick(this);
+				end
+			</OnClick>
+		</Scripts>
+	</Button>
+	<Button name="LootHistoryPlayerTemplate" virtual="true">
+		<Size x="177" y="16"/>
+		<Layers>
+			<Layer level="BACKGROUND">
+				<Texture name="$parentAlternatingBG">
+					<Anchors>
+						<Anchor point="TOPLEFT"/>
+						<Anchor point="BOTTOMRIGHT">
+						<Offset>
+							<AbsDimension x="10" y="0"/>
+						</Offset>
+					</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="1" a="0.08"/>
+				</Texture>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString name="$parentRollText" inherits="GameFontNormalSmall" justifyH="RIGHT" text="94">
+					<Size x="24" y="16"/>
+					<Anchors>
+						<Anchor point="RIGHT">
+						<Offset>
+							<AbsDimension x="-2" y="0"/>
+						</Offset>
+					</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString name="$parentPlayerName" inherits="GameFontNormalSmall" justifyH="LEFT" text="PLAYERNAME">
+					<Anchors>
+						<Anchor point="LEFT">
+						<Offset>
+							<AbsDimension x="25" y="0"/>
+						</Offset>
+					</Anchor>
+						<!--Anchored in OnLoad because the RollIcon frame isn't loaded yet.
+						<Anchor point="RIGHT" relativeTo="$parentRollIcon" relativePoint="LEFT">
+						<Offset>
+							<AbsDimension x="-2" y="0"/>
+						</Offset>
+					</Anchor>-->
+					</Anchors>
+				</FontString>
+				<Texture name="$parentWinMark" file="Interface\Buttons\UI-CheckBox-Check">
+					<Size x="16" y="16"/>
+					<Anchors>
+						<Anchor point="RIGHT" relativeTo="$parentPlayerName" relativePoint="LEFT">
+						<Offset>
+							<AbsDimension x="-1" y="0"/>
+						</Offset>
+					</Anchor>
+					</Anchors>
+				</Texture>
+			</Layer>
+		</Layers>
+		<Frames>
+			<Frame name="$parentRollIcon">
+				<Size x="16" y="16"/>
+				<Anchors>
+					<Anchor point="RIGHT" relativeTo="$parentRollText" relativePoint="LEFT">
+						<Offset>
+							<AbsDimension x="2" y="-1"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Layers>
+					<Layer level="ARTWORK">
+						<Texture name="$parentTexture" setAllPoints="true"/>
+					</Layer>
+				</Layers>
+				<Scripts>
+					<OnEnter>
+						if ( this.tooltip ) then
+							GameTooltip:SetOwner(this, "ANCHOR_RIGHT");
+							GameTooltip:SetText(this.tooltip, nil, nil, nil, nil, true);
+							GameTooltip:Show();
+						end
+					</OnEnter>
+					<OnLeave>
+						GameTooltip:Hide();
+					</OnLeave>
+				</Scripts>
+			</Frame>
+		</Frames>
+		<Scripts>
+			<OnLoad>
+				local rollIcon = _G[this:GetName().."RollIcon"];
+				local playerName = _G[this:GetName().."PlayerName"];
+				playerName:SetPoint("RIGHT", rollIcon, "LEFT", -2, 0);
+			</OnLoad>
+		</Scripts>
+	</Button>
+	<Frame name="LootHistoryFrame" movable="true" resizable="true" clampedToScreen="true" parent="UIParent" hidden="true">
+		<Size x="210" y="175"/>
+		<Anchors>
+			<Anchor point="BOTTOM">
+				<Offset>
+					<AbsDimension x="280" y="180"/>
+				</Offset>
+			</Anchor>
+		</Anchors>
+		<ResizeBounds>
+			<minResize>
+				<AbsDimension x="210" y="103"/>
+			</minResize>
+		</ResizeBounds>
+		<Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
+			<BackgroundInsets>
+				<AbsInset left="3" right="3" top="3" bottom="3"/>
+			</BackgroundInsets>
+			<TileSize val="16"/>
+			<EdgeSize val="16"/>
+			<Color r="0" g="0" b="0" a="1"/>
+		</Backdrop>
+		<Layers>
+			<Layer level="BACKGROUND" textureSubLevel="1">
+				<Texture name="$parentTitleBarBackground">
+					<Size x="204" y="22"/>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="3" y="-3"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="0" g="0" b="0" a="1"/>
+				</Texture>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString name="$parentLabel" inherits="GameFontNormal" text="LOOT_ROLLS">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeTo="LootHistoryFrame" relativePoint="TOPLEFT">
+						<Offset>
+							<AbsDimension x="26" y="-6"/>
+						</Offset>
+					</Anchor>
+					</Anchors>
+				</FontString>
+				<Texture name="$parentDivider">
+					<Size x="202" y="1"/>
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeTo="LootHistoryFrame" relativePoint="TOPLEFT">
+							<Offset>
+								<AbsDimension x="4" y="-23"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="1" a="0.3"/>
+				</Texture>
+			</Layer>
+		</Layers>
+		<Frames>
+			<Button name="$parentLootIcon">
+				<Size x="18" y="18"/>
+				<Anchors>
+					<Anchor point="TOPLEFT">
+						<Offset>
+							<AbsDimension x="5" y="-5"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnEnter>
+						GameTooltip:SetOwner(this, "ANCHOR_RIGHT");
+						GameTooltip:SetText(LOOT_HISTORY_CLEAR_TOOLTIP, nil, nil, nil, nil, true);
+						GameTooltip:Show();
+					</OnEnter>
+					<OnLeave>
+						GameTooltip:Hide();
+					</OnLeave>
+					<OnClick>
+						LootHistoryFrame_ClearButton_OnClick(this);
+					</OnClick>
+				</Scripts>
+				<NormalTexture file="Interface\AddOns\ClassicLootHistory\Textures\TitleIcon"/>
+				<HighlightTexture file="Interface\AddOns\ClassicLootHistory\Textures\TitleIcon" alphaMode="ADD"/>
+			</Button>
+			<Button name="$parentCloseButton">
+				<Size x="32" y="32"/>
+				<Anchors>
+					<Anchor point="TOPRIGHT">
+						<Offset>
+							<AbsDimension x="2" y="2"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						this:GetParent():Hide();
+					</OnClick>
+				</Scripts>
+				<DisabledTexture file="Interface\Buttons\UI-Panel-MinimizeButton-Disabled"/>
+				<NormalTexture file="Interface\Buttons\UI-Panel-MinimizeButton-Up"/>
+				<PushedTexture file="Interface\Buttons\UI-Panel-MinimizeButton-Down"/>
+				<HighlightTexture file="Interface\Buttons\UI-Panel-MinimizeButton-Highlight" alphaMode="ADD"/>
+			</Button>
+			<Button name="$parentDragButton">
+				<Anchors>
+					<Anchor point="TOPLEFT"/>
+					<Anchor point="BOTTOMRIGHT" relativeTo="$parentCloseButton" relativePoint="BOTTOMLEFT"/>
+				</Anchors>
+				<Scripts>
+					<OnMouseDown>
+						this:GetParent():StartMoving();
+					</OnMouseDown>
+					<OnMouseUp>
+						this:GetParent():StopMovingOrSizing();
+					</OnMouseUp>
+				</Scripts>
+			</Button>
+			<Button name="$parentResizeButton">
+				<Size x="32" y="16"/>
+				<Anchors>
+					<Anchor point="TOP" relativePoint="BOTTOM">
+						<Offset>
+							<AbsDimension x="0" y="2"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnMouseDown>
+						this:GetParent():StartSizing("BOTTOM");
+					</OnMouseDown>
+					<OnMouseUp>
+						this:GetParent():StopMovingOrSizing();
+					</OnMouseUp>
+				</Scripts>
+				<NormalTexture file="Interface\AddOns\ClassicLootHistory\Textures\lootroll-resizehandle"/>
+			</Button>
+			<ScrollFrame name="LootHistoryFrameScrollFrame" inherits="UIPanelScrollFrameTemplate">
+				<Anchors>
+					<Anchor point="TOPLEFT" relativeTo="LootHistoryFrameDivider" relativePoint="BOTTOMLEFT">
+						<Offset>
+							<AbsDimension x="0" y="-10"/>
+						</Offset>
+					</Anchor>
+					<Anchor point="BOTTOMRIGHT" relativeTo="LootHistoryFrame" relativePoint="BOTTOMRIGHT">
+						<Offset>
+							<AbsDimension x="-30" y="7"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<ScrollChild>
+					<Frame name="LootHistoryFrameScrollFrameScrollChild">
+						<Size x="1" y="1"/>
+					</Frame>
+				</ScrollChild>
+			</ScrollFrame>
+		</Frames>
+		<Scripts>
+			<OnLoad>
+				LootHistoryFrame_OnLoad(this);
+			</OnLoad>
+			<OnEvent>
+				LootHistoryFrame_OnEvent(this, event);
+			</OnEvent>
+			<OnHide>
+				LootHistoryFrame_OnHide(this);
+			</OnHide>
+		</Scripts>
+	</Frame>
+</Ui>

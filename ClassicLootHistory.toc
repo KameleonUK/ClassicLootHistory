@@ -1,0 +1,8 @@
+## Interface: 11200
+## Title: Clasic Loot History
+## Notes: A backported loot history addon from Modern WoW.
+## Author: Blizzard
+## Dependencies: !!!ClassicAPI
+
+ClassicLootHistory.lua
+ClassicLootHistory.xml
