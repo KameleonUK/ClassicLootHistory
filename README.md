@@ -1,6 +1,9 @@
 This is a back ported loot roll history tracker from the modern Classic client.
 https://github.com/KameleonUK/ClassicLootHistory
 
+/loot in game opens / closes the Window. Clicking the loot icon at the top left will prompt to reset the list.
+With a chat message entry box open, shift clicking an item will provide the item link and a summary of who won the roll, their roll score and roll type.
+
 This addon requires ClassicAPI by Brues, it will not work without it!
 https://github.com/brues-code/ClassicAPI
 
