@@ -15,15 +15,11 @@ originates) and placed in this folder:
       (itemFrame.ActiveHighlight). This is LootHistory-specific art with no
       vanilla equivalent.
 
-Also verify/extract if your specific 1.12.1 build is missing them
-(present in most builds, but only spot-checked against a partial MPQ
-extraction while porting):
-
-  Interface\Buttons\UI-GroupLoot-Coin-Up.blp / -Down.blp / -Highlight.blp
-    - Greed roll icon. Vanilla ships Dice (Need) and Pass icons, but no
-      Coin (Greed) icon was found in the checked extraction.
-
 Confirmed already present in 1.12.1 and used as-is (no extraction needed):
+  Interface\Buttons\UI-GroupLoot-Coin-Up
+    - Greed roll icon; the stock 1.12 group-loot frame's Greed button uses
+      it. (An earlier note here said it might be missing: it was only
+      absent from a partial MPQ extraction.)
   Interface\Buttons\UI-MinusButton-*, UI-PlusButton-*
   Interface\Buttons\UI-CheckBox-Check
   Interface\Buttons\UI-Panel-MinimizeButton-*

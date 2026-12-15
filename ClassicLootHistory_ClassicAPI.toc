@@ -1,0 +1,13 @@
+## Interface: 11200
+## Title: Classic Loot History |cffc8a2c8(Requires Classic API)|r
+## Notes: The Loot Rolls history window from later clients, backported on ClassicAPI.
+## Author: Blizzard & Heallios
+## Version: 1.1
+## Dependencies: !!!ClassicAPI
+## SavedVariables: ClassicLootHistoryDB
+
+classicapi_check.lua
+libs\ClassicAPIOptionsKit\ClassicAPIOptionsKit.lua
+ClassicLootHistory.lua
+ClassicLootHistory.xml
+settings.lua

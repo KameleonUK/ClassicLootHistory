@@ -159,19 +159,13 @@
 		</Frames>
 		<Scripts>
 			<OnEnter>
-				if ( this.itemLink ) then
-					GameTooltip:SetOwner(this, "ANCHOR_LEFT");
-					GameTooltip:SetHyperlink(this.itemLink);
-					GameTooltip:Show();
-				end
+				LootHistoryItemFrame_OnEnter(this);
 			</OnEnter>
 			<OnLeave>
-				GameTooltip:Hide();
+				LootHistoryItemFrame_OnLeave(this);
 			</OnLeave>
 			<OnClick>
-				if ( this.itemLink and IsShiftKeyDown() ) then
-					LootHistoryItemFrame_OnShiftClick(this);
-				end
+				LootHistoryItemFrame_OnModifiedClick(this);
 			</OnClick>
 		</Scripts>
 	</Button>
@@ -430,6 +424,9 @@
 			<OnEvent>
 				LootHistoryFrame_OnEvent(this, event);
 			</OnEvent>
+			<OnShow>
+				LootHistoryFrame_OnShow(this);
+			</OnShow>
 			<OnHide>
 				LootHistoryFrame_OnHide(this);
 			</OnHide>
